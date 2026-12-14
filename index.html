@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none';">
+<title>Medicare GLP-1 Bridge | Clinical Screening Tool</title>
+
+<style>
+:root {
+    --navy: #102e46;
+    --navy-light: #1b435e;
+    --teal: #087f75;
+    --teal-dark: #05665e;
+    --teal-soft: #e6f6f2;
+    --background: #f3f7f9;
+    --white: #ffffff;
+    --border: #dce6eb;
+    --text: #17354a;
+    --muted: #526b7c;
+    --amber: #925b12;
+    --amber-soft: #fff6e5;
+    --blue-soft: #eaf3fc;
+    --green: #076b52;
+    --shadow: 0 4px 18px rgba(17, 48, 70, 0.045);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select, summary {
+    cursor: pointer;
+}
+
+button {
+    transition: background 0.2s, border-color 0.2s;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+    outline: 3px solid #50a8dc;
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    width: min(1160px, 93%);
+    margin: 0 auto;
+}
+
+.hero {
+    background: linear-gradient(120deg, #0d273d, #163e57);
+    color: white;
+    padding: 30px 0 34px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #b4e8df;
+    text-transform: uppercase;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 13px;
+    flex-shrink: 0;
+}
+
+.reset-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.32);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.reset-button:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4.6vw, 46px);
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    font-weight: 720;
+}
+
+.hero p {
+    max-width: 750px;
+    color: #d4e5ef;
+    margin: 0;
+    font-size: 17px;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 30px;
+    font-size: 12px;
+    color: #e2eef5;
+}
+
+.meta-pill svg {
+    flex-shrink: 0;
+}
+
+main {
+    padding: 24px 0 38px;
+}
+
+.privacy-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: #e7f5f1;
+    border: 1px solid #cce8df;
+    border-radius: 12px;
+    padding: 15px 18px;
+    color: #215d53;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.privacy-banner svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.privacy-banner p {
+    margin: 0;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 23px;
+    align-items: start;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+    overflow: hidden;
+}
+
+.form-section {
+    padding: 25px 27px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-section:last-child {
+    border-bottom: 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.section-number {
+    width: 33px;
+    height: 33px;
+    display: grid;
+    place-items: center;
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 750;
+    flex-shrink: 0;
+}
+
+h2 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.45px;
+    line-height: 1.3;
+}
+
+h3 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field:last-child {
+    margin-bottom: 0;
+}
+
+.field-label,
+legend {
+    display: block;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+select,
+input[type="number"] {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #c8d8e1;
+    background: #fcfdfe;
+    color: var(--navy);
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select {
+    text-overflow: ellipsis;
+}
+
+select:hover,
+input[type="number"]:hover {
+    border-color: #8baebd;
+}
+
+select:focus,
+input[type="number"]:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(8,127,117,0.08);
+}
+
+input::placeholder {
+    color: #8da0ae;
+}
+
+.hint {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.info-box {
+    border-radius: 10px;
+    background: #eef5fa;
+    color: #34596f;
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.info-box strong {
+    color: var(--navy);
+}
+
+fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.question {
+    margin-top: 20px;
+}
+
+.question:first-child {
+    margin-top: 0;
+}
+
+.options {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.option {
+    display: flex;
+    flex: 1;
+    min-width: 78px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid #cbdbe4;
+    border-radius: 10px;
+    padding: 11px 12px;
+    color: #38566a;
+    background: white;
+    font-size: 14px;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.option:hover {
+    border-color: var(--teal);
+    background: #f6fbfa;
+}
+
+.option:has(input:checked) {
+    background: var(--teal-soft);
+    color: var(--teal-dark);
+    border-color: var(--teal);
+    font-weight: 650;
+}
+
+input[type="radio"] {
+    margin: 0;
+    accent-color: var(--teal);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.criteria-list {
+    margin: 8px 0 15px;
+    padding-left: 21px;
+    color: #3e5c70;
+    font-size: 14px;
+}
+
+.criteria-list li {
+    margin-bottom: 6px;
+}
+
+.criteria-list li:last-child {
+    margin-bottom: 0;
+}
+
+.criteria-panel {
+    background: #f7fafc;
+    border: 1px solid #e0eaf0;
+    border-radius: 12px;
+    padding: 17px;
+    margin-top: 15px;
+}
+
+.criteria-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 1.1px;
+    font-weight: 750;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+}
+
+.bmi-message {
+    margin-top: 6px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    background: var(--teal-soft);
+    color: #17685a;
+    font-size: 14px;
+}
+
+.bmi-message.warning {
+    background: var(--amber-soft);
+    color: var(--amber);
+}
+
+.action-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 23px 27px;
+    background: #fbfdfe;
+}
+
+.primary-button {
+    background: var(--teal);
+    border: 1px solid var(--teal);
+    color: white;
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.primary-button:hover {
+    background: var(--teal-dark);
+}
+
+.secondary-button {
+    background: white;
+    color: var(--navy);
+    border: 1px solid #c8d8e1;
+    padding: 13px 19px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.secondary-button:hover {
+    background: #f1f6f8;
+}
+
+.sidebar {
+    position: sticky;
+    top: 16px;
+    min-width: 0;
+}
+
+.result-header {
+    padding: 25px;
+    background: var(--navy);
+    color: white;
+    transition: background 0.25s;
+}
+
+.result-header.positive {
+    background: #086b58;
+}
+
+.result-header.partd {
+    background: #225583;
+}
+
+.result-header.review {
+    background: #80531c;
+}
+
+.result-header.incomplete {
+    background: var(--navy);
+}
+
+.result-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #d4e9ef;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.result-header h2 {
+    margin-top: 15px;
+    margin-bottom: 11px;
+    font-size: 26px;
+    letter-spacing: -0.7px;
+    line-height: 1.25;
+    color: white;
+}
+
+.result-header p {
+    font-size: 15px;
+    color: #edf5f8;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.result-body {
+    padding: 23px 25px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 550;
+}
+
+.progress-track {
+    height: 6px;
+    border-radius: 20px;
+    background: #e7eef2;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--teal);
+    border-radius: 20px;
+    transition: width 0.25s;
+}
+
+.review-heading {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    font-weight: 750;
+    color: var(--muted);
+    margin: 25px 0 13px;
+}
+
+.review-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.review-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 13px;
+    font-size: 14px;
+    color: #38566a;
+    line-height: 1.5;
+}
+
+.status-icon {
+    display: grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    min-width: 21px;
+    font-weight: 700;
+    font-size: 12px;
+    margin-top: 1px;
+    border-radius: 50%;
+}
+
+.status-icon.pass {
+    background: #def3e9;
+    color: #087155;
+}
+
+.status-icon.pending {
+    background: #edf2f6;
+    color: #536c7c;
+}
+
+.status-icon.caution {
+    background: #fff0d7;
+    color: #946014;
+}
+
+.status-icon.route {
+    background: #e2eefb;
+    color: #225583;
+}
+
+.clinical-disclaimer {
+    background: #fff8eb;
+    border: 1px solid #f0dfbc;
+    padding: 16px;
+    border-radius: 11px;
+    margin-top: 23px;
+    font-size: 14px;
+    color: #72511d;
+    line-height: 1.6;
+}
+
+.clinical-disclaimer strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #684511;
+}
+
+.result-note {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+.quick-reference {
+    margin-top: 18px;
+    padding: 22px 24px;
+}
+
+.quick-reference h3 {
+    margin-bottom: 14px;
+}
+
+.reference-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e7eef2;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.reference-row:last-of-type {
+    border-bottom: 0;
+}
+
+.threshold {
+    flex: 0 0 71px;
+    background: #edf6f5;
+    color: var(--teal-dark);
+    font-weight: 750;
+    border-radius: 7px;
+    padding: 5px 7px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.reference-row p {
+    margin: 0;
+}
+
+.details-card {
+    margin-top: 23px;
+}
+
+details {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+details:last-child {
+    border-bottom: 0;
+}
+
+summary {
+    padding: 20px 25px;
+    font-weight: 650;
+    color: var(--navy);
+    font-size: 15px;
+}
+
+summary:hover {
+    background: #f9fcfd;
+}
+
+.details-content {
+    padding: 0 25px 23px;
+    color: #466276;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.details-content p:first-child {
+    margin-top: 0;
+}
+
+.details-content p:last-child {
+    margin-bottom: 0;
+}
+
+.details-content ul {
+    padding-left: 21px;
+}
+
+.details-content li {
+    margin-bottom: 7px;
+}
+
+a {
+    color: var(--teal-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+footer {
+    padding: 25px 0 35px;
+    text-align: center;
+    color: #637b8c;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+.footer-divider {
+    width: 45px;
+    height: 3px;
+    background: #b5dcd5;
+    border-radius: 4px;
+    margin: 0 auto 17px;
+}
+
+.expiration-banner {
+    padding: 16px;
+    background: #fff1d8;
+    border: 1px solid #efd7ab;
+    color: #77501b;
+    font-size: 14px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .result-card {
+        scroll-margin-top: 15px;
+    }
+}
+
+@media (max-width: 560px) {
+    .container {
+        width: 94%;
+    }
+
+    .hero {
+        padding: 22px 0 26px;
+    }
+
+    .topbar {
+        margin-bottom: 24px;
+    }
+
+    .brand {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        gap: 8px;
+    }
+
+    .brand-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .reset-button {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-meta {
+        gap: 7px;
+    }
+
+    .meta-pill {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+
+    .form-section {
+        padding: 21px 17px;
+    }
+
+    .field-grid {
+        gap: 10px;
+    }
+
+    .field-label,
+    legend {
+        font-size: 14px;
+    }
+
+    .options {
+        gap: 7px;
+    }
+
+    .option {
+        min-width: 73px;
+        padding: 10px 7px;
+        font-size: 14px;
+    }
+
+    .criteria-panel {
+        padding: 14px;
+    }
+
+    .action-row {
+        padding: 18px 17px;
+    }
+
+    .primary-button {
+        font-size: 14px;
+        padding: 13px 10px;
+    }
+
+    .secondary-button {
+        font-size: 14px;
+        padding: 13px;
+    }
+
+    .result-header,
+    .result-body,
+    .quick-reference {
+        padding: 21px 18px;
+    }
+
+    summary {
+        padding: 18px;
+    }
+
+    .details-content {
+        padding: 0 18px 20px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+    <div class="container">
+
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="29" height="29" viewBox="0 0 48 48"
+                         fill="none" aria-hidden="true">
+                        <path d="M4 31H44M12 38V9M36 38V9"
+                              stroke="#9AE4D5" stroke-width="2.8"
+                              stroke-linecap="round"/>
+                        <path d="M4 25Q9 22 12 14Q24 38 36 14Q39 22 44 25"
+                              stroke="#FFFFFF" stroke-width="2.6"
+                              stroke-linecap="round"/>
+                        <path d="M18 22V31M24 25V31M30 22V31"
+                              stroke="#9AE4D5" stroke-width="1.8"/>
+                    </svg>
+                </div>
+                Obesity Medicine
+            </div>
+
+            <button type="button" class="reset-button" id="resetTop">
+                <svg width="16" height="16" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7"/>
+                    <path d="M3 3v7h7"/>
+                </svg>
+                New Patient
+            </button>
+        </div>
+
+        <h1>Medicare GLP-1 Bridge</h1>
+
+        <p>
+            A clinical screening tool to help determine when to request
+            pharmacy review for Medicare GLP-1 Bridge coverage.
+        </p>
+
+        <div class="hero-meta">
+            <span class="meta-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M7 3V7M17 3V7M3 10H21"/>
+                </svg>
+                July 1, 2026 through December 31, 2027
+            </span>
+
+            <span class="meta-pill">
+                CMS Clinical Criteria
+            </span>
+
+            <span class="meta-pill">
+                Clinician Decision Support
+            </span>
+        </div>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="privacy-banner">
+        <svg width="22" height="22" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.8"
+             aria-hidden="true">
+            <path d="M12 3L4 6V12C4 17 8 20 12 22C16 20 20 17 20 12V6L12 3Z"/>
+            <path d="M8 12L11 15L16 9"/>
+        </svg>
+
+        <p>
+            <strong>Patient privacy.</strong>
+            All calculations occur within your browser.
+            This application does not save or transmit screening entries.
+            Do not enter patient identifiers, medical record numbers or
+            clinical narratives. Select New Patient between screenings.
+        </p>
+    </div>
+
+    <div id="expirationBanner" class="expiration-banner" hidden></div>
+
+    <div class="layout">
+
+        <form id="screeningForm"
+              class="card"
+              autocomplete="off"
+              novalidate>
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <h2>Medicare coverage</h2>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="coverage">
+                        Current Medicare coverage
+                    </label>
+
+                    <select id="coverage" autocomplete="off">
+                        <option value="">Select coverage type</option>
+                        <option value="ab">
+                            Medicare Part A and/or B only
+                        </option>
+                        <option value="pdp">
+                            Standalone Part D prescription drug plan
+                        </option>
+                        <option value="mapd">
+                            Medicare Advantage with Part D (HMO/PPO)
+                        </option>
+                        <option value="special">
+                            Part D SNP, EGWP or LI NET
+                        </option>
+                        <option value="excluded">
+                            Excluded plan without standalone Part D
+                        </option>
+                        <option value="unknown">
+                            Part D enrollment or plan type uncertain
+                        </option>
+                    </select>
+
+                    <p class="hint">
+                        Medicare Part A or B alone does not satisfy the
+                        Bridge enrollment requirement. Dual Medicare and
+                        Medicaid eligibility is permitted with qualifying
+                        Part D coverage.
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="medication">
+                        Requested medication
+                    </label>
+
+                    <select id="medication" autocomplete="off">
+                        <option value="">Select medication</option>
+                        <option value="wegovy-injection">
+                            Wegovy (injection)
+                        </option>
+                        <option value="wegovy-tablet">
+                            Wegovy (tablets)
+                        </option>
+                        <option value="foundayo">
+                            Foundayo
+                        </option>
+                        <option value="zepbound-kwikpen">
+                            Zepbound (KwikPen)
+                        </option>
+                        <option value="zepbound-single">
+                            Zepbound (single-dose pen or vial)
+                        </option>
+                        <option value="other">
+                            Other medication
+                        </option>
+                        <option value="unknown">
+                            Medication or formulation undecided
+                        </option>
+                    </select>
+
+                    <p class="hint" id="medicationHint">
+                        Bridge coverage is product and formulation specific.
+                    </p>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="indication">
+                        Intended prescribing indication
+                    </label>
+
+                    <select id="indication" autocomplete="off">
+                        <option value="">Select indication</option>
+                        <option value="weight">
+                            Weight reduction and maintenance only
+                        </option>
+                        <option value="mace">
+                            Cardiovascular risk reduction, including dual use
+                        </option>
+                        <option value="diabetes">
+                            Type 2 diabetes
+                        </option>
+                        <option value="osa">
+                            Moderate to severe obstructive sleep apnea
+                        </option>
+                        <option value="mash">
+                            Noncirrhotic MASH with F2 to F3 fibrosis
+                        </option>
+                        <option value="partd">
+                            Other Part D-covered indication
+                        </option>
+                        <option value="unknown">
+                            Other or uncertain indication
+                        </option>
+                    </select>
+
+                    <p class="hint">
+                        Bridge is intended for weight management alone.
+                        Prescriptions intended to reduce major adverse
+                        cardiovascular events should be reviewed through
+                        Part D, including when weight management is also
+                        intended.
+                    </p>
+                </div>
+
+            </section>
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <h2>Part D clinical pathways</h2>
+                </div>
+
+                <div class="info-box">
+                    <strong>Review currently applicable diagnoses.</strong>
+                    A condition controlled by medication or another
+                    intervention may still apply. Use clinical judgment
+                    when evaluating a historical or potentially resolved
+                    diagnosis.
+                </div>
+
+                <div id="diabetesQuestion"></div>
+                <div id="osaQuestion"></div>
+                <div id="mashQuestion"></div>
+
+                <p class="hint">
+                    An applicable diagnosis above generally directs the
+                    patient to Part D review. Drug-specific indications,
+                    formulary requirements and coverage must still be verified.
+                </p>
+
+            </section>
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-number">03</span>
+                    <h2>Baseline clinical information</h2>
+                </div>
+
+                <div class="info-box">
+                    <strong>Use values at GLP-1 therapy initiation.</strong>
+                    The relevant BMI may predate the first obesity medicine
+                    visit, Medicare enrollment or the Bridge launch.
+                    For a new start, use the current clinical assessment.
+                </div>
+
+                <div class="field-grid">
+
+                    <div class="field">
+                        <label class="field-label" for="age">
+                            Age at initiation
+                        </label>
+
+                        <input type="number"
+                               id="age"
+                               min="0"
+                               max="120"
+                               step="1"
+                               inputmode="numeric"
+                               placeholder="Years"
+                               autocomplete="off">
+
+                        <p class="hint">Age in completed years</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field-label" for="bmi">
+                            BMI at initiation
+                        </label>
+
+                        <input type="number"
+                               id="bmi"
+                               min="1"
+                               max="200"
+                               step="any"
+                               inputmode="decimal"
+                               placeholder="e.g. 34.5"
+                               autocomplete="off">
+
+                        <p class="hint">BMI in kg/m²</p>
+                    </div>
+
+                </div>
+
+                <div id="bmiMessage"
+                     class="bmi-message"
+                     aria-live="polite"
+                     hidden></div>
+
+                <div id="criteria27" class="criteria-panel" hidden>
+
+                    <span class="criteria-tag">
+                        BMI ≥27 pathway
+                    </span>
+
+                    <h3>Qualifying clinical history</h3>
+
+                    <ul class="criteria-list">
+                        <li>Prediabetes meeting ADA diagnostic criteria</li>
+                        <li>Previous myocardial infarction</li>
+                        <li>Previous stroke</li>
+                        <li>Symptomatic peripheral artery disease</li>
+                    </ul>
+
+                    <div id="qualifying27Question"></div>
+
+                    <p class="hint">
+                        Established cardiovascular disease alone does not
+                        exclude Bridge eligibility when the prescription is
+                        solely for weight management.
+                    </p>
+
+                </div>
+
+                <div id="criteria30" class="criteria-panel" hidden>
+
+                    <span class="criteria-tag">
+                        BMI ≥30 pathway
+                    </span>
+
+                    <h3>Additional qualifying diagnoses</h3>
+
+                    <ul class="criteria-list">
+                        <li>
+                            Heart failure with preserved ejection fraction
+                            (HFpEF)
+                        </li>
+                        <li>
+                            Uncontrolled hypertension with systolic BP
+                            &gt;140 mm Hg or diastolic BP &gt;90 mm Hg
+                            despite concurrent treatment with two
+                            antihypertensive medications
+                        </li>
+                        <li>
+                            Chronic kidney disease stage 3a or higher
+                        </li>
+                    </ul>
+
+                    <div id="qualifying30Question"></div>
+
+                    <p class="hint">
+                        Either qualifying pathway may satisfy the
+                        comorbidity requirement at BMI ≥30.
+                    </p>
+
+                </div>
+
+                <p class="hint" style="margin-top:15px;">
+                    Leave age or BMI blank if the original values are
+                    unavailable. Confirm uncertain initiation dates,
+                    treatment interruptions or previous GLP-1 use with
+                    pharmacy.
+                </p>
+
+            </section>
+
+            <section class="form-section">
+
+                <div class="section-heading">
+                    <span class="section-number">04</span>
+                    <h2>Lifestyle intervention</h2>
+                </div>
+
+                <div id="lifestyleQuestion"></div>
+
+                <p class="hint">
+                    CMS requires current and ongoing lifestyle modification,
+                    including structured nutrition and physical activity
+                    consistent with the applicable FDA-approved label.
+                </p>
+
+            </section>
+
+            <div class="action-row">
+
+                <button type="button"
+                        id="evaluateButton"
+                        class="primary-button">
+                    Review recommendation
+
+                    <svg width="18" height="18" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         aria-hidden="true">
+                        <path d="M5 12H19M12 5L19 12L12 19"/>
+                    </svg>
+                </button>
+
+                <button type="button"
+                        id="resetBottom"
+                        class="secondary-button">
+                    Reset
+                </button>
+
+            </div>
+
+        </form>
+
+        <aside class="sidebar">
+
+            <div class="card result-card"
+                 id="resultCard"
+                 tabindex="-1">
+
+                <div aria-live="polite" aria-atomic="true">
+
+                    <div class="result-header incomplete"
+                         id="resultHeader">
+
+                        <div class="result-eyebrow">
+                            <svg width="17" height="17"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 aria-hidden="true">
+                                <path d="M5 3H19V21H5Z"/>
+                                <path d="M9 3V1H15V3M8 9H16M8 13H16M8 17H13"/>
+                            </svg>
+                            Suggested next step
+                        </div>
+
+                        <h2 id="resultTitle">
+                            Complete the screening
+                        </h2>
+
+                        <p id="resultDescription">
+                            Enter the available coverage and clinical
+                            information to review the appropriate pharmacy
+                            pathway.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="result-body">
+
+                    <div class="progress-label">
+                        <span>Screening completion</span>
+                        <span id="progressText">0%</span>
+                    </div>
+
+                    <div class="progress-track"
+                         role="progressbar"
+                         aria-label="Screening completion"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="0"
+                         id="progressTrack">
+
+                        <div class="progress-fill"
+                             id="progressFill"></div>
+                    </div>
+
+                    <div class="review-heading">
+                        Clinical review
+                    </div>
+
+                    <ul id="reviewList" class="review-list"></ul>
+
+                    <div class="clinical-disclaimer">
+                        <strong>Clinical judgment comes first.</strong>
+
+                        Even if this screening suggests that Bridge
+                        criteria are unmet, please send a request to the
+                        pharmacy team if you believe the patient may qualify.
+                        Pharmacy can verify benefits, clarify eligibility
+                        and evaluate alternative coverage pathways.
+                    </div>
+
+                    <p class="result-note">
+                        This screening does not establish coverage,
+                        determine prescribing appropriateness or guarantee
+                        prior authorization approval. No request is
+                        automatically submitted.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="card quick-reference">
+
+                <h3>Clinical criteria at a glance</h3>
+
+                <p class="hint">
+                    Age ≥18 at GLP-1 initiation with one qualifying pathway.
+                </p>
+
+                <div class="reference-row">
+                    <span class="threshold">BMI ≥35</span>
+                    <p>
+                        No additional qualifying comorbidity required.
+                    </p>
+                </div>
+
+                <div class="reference-row">
+                    <span class="threshold">BMI ≥30</span>
+                    <p>
+                        HFpEF, qualifying uncontrolled hypertension
+                        or CKD stage 3a or higher.
+                    </p>
+                </div>
+
+                <div class="reference-row">
+                    <span class="threshold">BMI ≥27</span>
+                    <p>
+                        Prediabetes, prior MI, prior stroke or
+                        symptomatic PAD.
+                    </p>
+                </div>
+
+                <p class="hint">
+                    All applicable enrollment, medication, indication,
+                    lifestyle and diagnostic requirements must also be met.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <div class="card details-card">
+
+        <details>
+            <summary>Eligible Medicare plan types</summary>
+
+            <div class="details-content">
+
+                <p>
+                    The Medicare GLP-1 Bridge is a Section 402
+                    demonstration. Participation requires enrollment
+                    in a qualifying Medicare Part D plan.
+                </p>
+
+                <strong>Eligible coverage described by CMS for 2026</strong>
+
+                <ul>
+                    <li>Standalone prescription drug plans (PDPs)</li>
+                    <li>Medicare Advantage HMO plans with drug coverage</li>
+                    <li>Medicare Advantage HMO-POS plans with drug coverage</li>
+                    <li>Local and regional PPO plans with drug coverage</li>
+                    <li>Part D Special Needs Plans (SNPs)</li>
+                    <li>Part D employer or union group waiver plans (EGWPs)</li>
+                    <li>Limited Income Newly Eligible Transition (LI NET)</li>
+                </ul>
+
+                <p>
+                    Dually eligible beneficiaries may participate when
+                    enrolled in an eligible Part D plan and meeting the
+                    applicable clinical requirements.
+                </p>
+
+                <strong>
+                    Generally excluded unless also enrolled in an
+                    applicable standalone PDP
+                </strong>
+
+                <ul>
+                    <li>Private fee-for-service plans</li>
+                    <li>Section 1876 cost contract plans</li>
+                    <li>Section 1833 health care prepayment plans</li>
+                    <li>PACE organizations</li>
+                    <li>Fallback plans</li>
+                    <li>Religious fraternal benefit plans</li>
+                </ul>
+
+                <p>
+                    Confirm plan-year requirements with CMS and the
+                    pharmacy team, particularly for 2027 coverage.
+                </p>
+
+            </div>
+        </details>
+
+        <details>
+            <summary>Eligible medications and formulations</summary>
+
+            <div class="details-content">
+
+                <ul>
+                    <li>Wegovy injection</li>
+                    <li>Wegovy tablets</li>
+                    <li>Foundayo</li>
+                    <li>Zepbound KwikPen</li>
+                </ul>
+
+                <p>
+                    Zepbound single-dose pens and single-dose vials
+                    are outside the referenced Bridge product list.
+                </p>
+
+                <p>
+                    Pen needles for the Zepbound KwikPen are not covered
+                    through the Bridge demonstration.
+                </p>
+
+                <p>
+                    CMS describes a $50 copayment for eligible GLP-1
+                    medications furnished through the Bridge.
+                    Verify current product availability, national drug
+                    codes and patient-specific costs before prescribing.
+                </p>
+
+            </div>
+        </details>
+
+        <details>
+            <summary>Cardiovascular disease and Part D routing</summary>
+
+            <div class="details-content">
+
+                <p>
+                    A history of myocardial infarction, stroke or
+                    symptomatic peripheral artery disease may satisfy
+                    a Bridge clinical pathway when the BMI at initiation
+                    is at least 27.
+                </p>
+
+                <p>
+                    The presence of established cardiovascular disease
+                    does not automatically exclude a beneficiary from
+                    Bridge consideration.
+                </p>
+
+                <p>
+                    When the medication is prescribed to reduce the risk
+                    of major adverse cardiovascular events, including when
+                    weight management is also intended, the prescription
+                    should be reviewed through the patient's Part D plan.
+                </p>
+
+                <p>
+                    Prescribing intent must accurately reflect the
+                    clinical indication for treatment.
+                </p>
+
+            </div>
+        </details>
+
+        <details>
+            <summary>How to interpret historical BMI and diagnoses</summary>
+
+            <div class="details-content">
+
+                <p>
+                    Evaluate the qualifying BMI and clinical criteria
+                    at the time GLP-1 therapy was initiated.
+                    This may include treatment started before enrollment
+                    in Medicare or before July 1, 2026.
+                </p>
+
+                <p>
+                    For example, a patient who initiated treatment at
+                    BMI 37 and subsequently reached BMI 29 may satisfy
+                    the original BMI criterion despite the lower current BMI.
+                </p>
+
+                <p>
+                    Assess whether diagnoses relevant to Part D exclusions
+                    remain clinically applicable. A well-controlled condition
+                    may still constitute an active diagnosis.
+                </p>
+
+                <p>
+                    Review uncertain diagnoses, treatment gaps, medication
+                    transitions and unavailable historical records before
+                    completing a prior authorization attestation.
+                </p>
+
+            </div>
+        </details>
+
+        <details>
+            <summary>Privacy and data handling</summary>
+
+            <div class="details-content">
+
+                <ul>
+                    <li>
+                        Screening calculations occur within the browser.
+                    </li>
+                    <li>
+                        The application does not use a database,
+                        local storage, session storage or application cookies.
+                    </li>
+                    <li>
+                        No patient names, dates of birth, medical record
+                        numbers or clinical narratives are requested.
+                    </li>
+                    <li>
+                        No external analytics, advertising scripts or
+                        third-party JavaScript libraries are loaded.
+                    </li>
+                    <li>
+                        The application does not send screening entries
+                        to a remote server.
+                    </li>
+                    <li>
+                        No clipboard export or automatic data submission
+                        is included.
+                    </li>
+                    <li>
+                        Hosting providers may process ordinary website
+                        access metadata independently of this application.
+                    </li>
+                </ul>
+
+                <p>
+                    Use only in accordance with applicable institutional
+                    privacy and information security policies. Browser,
+                    device and operating system behavior may independently
+                    affect privacy.
+                </p>
+
+                <p>
+                    This tool has not undergone formal institutional
+                    privacy, security or HIPAA compliance validation.
+                </p>
+
+            </div>
+        </details>
+
+        <details>
+            <summary>Clinical limitations and official CMS guidance</summary>
+
+            <div class="details-content">
+
+                <p>
+                    This independent screening tool is intended to support
+                    preliminary pharmacy referral decisions.
+                    It does not replace clinician judgment, pharmacy review,
+                    official CMS requirements or the prior authorization
+                    process.
+                </p>
+
+                <p>
+                    It does not evaluate contraindications, medication
+                    safety, dosing, drug interactions or individual
+                    treatment appropriateness.
+                </p>
+
+                <p>
+                    The prescribing clinician remains responsible for
+                    reviewing the medical record and ensuring the accuracy
+                    of all prior authorization attestations.
+                </p>
+
+                <p>
+                    Coverage criteria, eligible medications, plan
+                    participation and demonstration dates may change.
+                    This application does not automatically retrieve
+                    updated CMS requirements.
+                </p>
+
+                <p>
+                    <a href="https://www.cms.gov/medicare/coverage/prescription-drug-coverage/medicare-glp-1-bridge/information-providers"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Official CMS Medicare GLP-1 Bridge Provider FAQs ↗
+                    </a>
+                </p>
+
+                <p>
+                    <a href="https://www.cms.gov/files/document/glp-1-prescribers-c-1.pdf"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        CMS Information for Prescribers ↗
+                    </a>
+                </p>
+
+                <p>
+                    Clinical criteria reviewed December 13, 2026.
+                    Independent prototype pending formal clinical validation.
+                </p>
+
+            </div>
+        </details>
+
+    </div>
+
+</main>
+
+<footer class="container">
+
+    <div class="footer-divider"></div>
+
+    <p>
+        <strong>Nihit Navroz Mehta, DO, MPH</strong>
+    </p>
+
+    <p>
+        Obesity Medicine | Clinical Decision Support
+    </p>
+
+    <p>
+        Independent educational and clinical screening prototype
+    </p>
+
+    <p>
+        No endorsement by CMS or any academic or healthcare institution
+        is implied.
+    </p>
+
+    <p>
+        Version 1.0 · December 2026
+    </p>
+
+</footer>
+
+<noscript>
+    <div class="container" style="padding:20px;color:#80531c;">
+        JavaScript must be enabled to calculate screening recommendations.
+        Please consult the official CMS provider guidance.
+    </div>
+</noscript>
+
+<script>
+"use strict";
+
+/*
+    Medicare GLP-1 Bridge Clinical Screening Tool
+
+    Criteria review date: December 13, 2026
+
+    Privacy architecture:
+    - No localStorage
+    - No sessionStorage
+    - No cookies
+    - No database
+    - No network requests containing screening inputs
+    - No clipboard functionality
+    - No external dependencies
+    - No patient identifier fields
+*/
+
+const get = id => document.getElementById(id);
+
+const form = get("screeningForm");
+
+const PROGRAM_START = 20260701;
+const PROGRAM_END = 20271231;
+
+const eligiblePlans = [
+    "pdp",
+    "mapd",
+    "special"
+];
+
+const eligibleMedications = [
+    "wegovy-injection",
+    "wegovy-tablet",
+    "foundayo",
+    "zepbound-kwikpen"
+];
+
+const partDIndications = [
+    "mace",
+    "diabetes",
+    "osa",
+    "mash",
+    "partd"
+];
+
+const questions = [
+    {
+        container: "diabetesQuestion",
+        name: "diabetes",
+        label: "Does the patient currently have type 2 diabetes mellitus?"
+    },
+    {
+        container: "osaQuestion",
+        name: "osa",
+        label: "Does the patient currently have moderate to severe obstructive sleep apnea?"
+    },
+    {
+        container: "mashQuestion",
+        name: "mash",
+        label: "Does the patient currently have noncirrhotic MASH with moderate to advanced fibrosis (F2–F3)?"
+    },
+    {
+        container: "qualifying27Question",
+        name: "qualifying27",
+        label: "Was at least one of these conditions present at GLP-1 initiation?"
+    },
+    {
+        container: "qualifying30Question",
+        name: "qualifying30",
+        label: "Was at least one of these additional conditions present at GLP-1 initiation?"
+    },
+    {
+        container: "lifestyleQuestion",
+        name: "lifestyle",
+        label: "Is treatment combined with current and ongoing structured nutrition and physical activity consistent with the applicable FDA-approved label?"
+    }
+];
+
+function createQuestion(question) {
+    const container = get(question.container);
+
+    container.classList.add("question");
+
+    const fieldset = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+
+    legend.textContent = question.label;
+    fieldset.appendChild(legend);
+
+    const options = document.createElement("div");
+    options.className = "options";
+
+    const values = [
+        { value: "yes", label: "Yes" },
+        { value: "no", label: "No" },
+        { value: "unknown", label: "Unsure" }
+    ];
+
+    values.forEach(item => {
+        const label = document.createElement("label");
+        label.className = "option";
+
+        const input = document.createElement("input");
+
+        input.type = "radio";
+        input.name = question.name;
+        input.value = item.value;
+        input.autocomplete = "off";
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(item.label));
+
+        options.appendChild(label);
+    });
+
+    fieldset.appendChild(options);
+    container.appendChild(fieldset);
+}
+
+questions.forEach(createQuestion);
+
+function getRadio(name) {
+    const selected = form.querySelector(
+        'input[name="' + name + '"]:checked'
+    );
+
+    return selected ? selected.value : "";
+}
+
+function clearRadio(name) {
+    form.querySelectorAll(
+        'input[name="' + name + '"]'
+    ).forEach(input => {
+        input.checked = false;
+    });
+}
+
+function getNumericValue(id) {
+    const input = get(id);
+
+    if (
+        input.value.trim() === "" ||
+        !input.validity.valid ||
+        !Number.isFinite(input.valueAsNumber)
+    ) {
+        return null;
+    }
+
+    return input.valueAsNumber;
+}
+
+function getCurrentDateCode() {
+    const date = new Date();
+
+    return (
+        date.getFullYear() * 10000 +
+        (date.getMonth() + 1) * 100 +
+        date.getDate()
+    );
+}
+
+function updateProgramNotice() {
+    const today = getCurrentDateCode();
+    const banner = get("expirationBanner");
+
+    banner.hidden = true;
+    banner.textContent = "";
+
+    if (today > PROGRAM_END) {
+        banner.hidden = false;
+        banner.textContent =
+            "The scheduled Medicare GLP-1 Bridge demonstration period has ended. " +
+            "Consult current CMS guidance before making a coverage decision.";
+    } else if (today < PROGRAM_START) {
+        banner.hidden = false;
+        banner.textContent =
+            "The Medicare GLP-1 Bridge is scheduled to begin July 1, 2026. " +
+            "Verify current program availability.";
+    } else if (today >= 20270101) {
+        banner.hidden = false;
+        banner.textContent =
+            "This tool uses criteria reviewed in December 2026. " +
+            "Confirm current 2027 plan participation and CMS requirements " +
+            "before submitting a Bridge request.";
+    }
+}
+
+function updateMedicationHint(medication) {
+    const hint = get("medicationHint");
+
+    if (medication === "zepbound-kwikpen") {
+        hint.textContent =
+            "The KwikPen formulation is included in the referenced Bridge " +
+            "product list. Pen needles are purchased separately.";
+    } else if (medication === "zepbound-single") {
+        hint.textContent =
+            "Single-dose Zepbound pens and vials are outside the referenced " +
+            "Bridge product list. Consider pharmacy review of available formulations.";
+    } else if (medication === "other") {
+        hint.textContent =
+            "Confirm current CMS product eligibility and alternative " +
+            "coverage pathways with pharmacy.";
+    } else {
+        hint.textContent =
+            "Bridge coverage is product and formulation specific.";
+    }
+}
+
+function updateBMIPanels(bmi) {
+    const panel27 = get("criteria27");
+    const panel30 = get("criteria30");
+    const message = get("bmiMessage");
+
+    const show27 = bmi !== null && bmi >= 27 && bmi < 35;
+    const show30 = bmi !== null && bmi >= 30 && bmi < 35;
+
+    panel27.hidden = !show27;
+    panel30.hidden = !show30;
+
+    if (!show27) {
+        clearRadio("qualifying27");
+    }
+
+    if (!show30) {
+        clearRadio("qualifying30");
+    }
+
+    message.hidden = true;
+    message.className = "bmi-message";
+    message.textContent = "";
+
+    if (bmi === null) {
+        return;
+    }
+
+    message.hidden = false;
+
+    if (bmi >= 35) {
+        message.textContent =
+            "The BMI ≥35 pathway is satisfied. No additional qualifying " +
+            "comorbidity is required for this BMI pathway.";
+    } else if (bmi >= 30) {
+        message.textContent =
+            "Both the BMI ≥27 and BMI ≥30 pathways are available. " +
+            "A qualifying diagnosis from either group may satisfy " +
+            "the comorbidity requirement.";
+    } else if (bmi >= 27) {
+        message.textContent =
+            "Review the BMI ≥27 qualifying clinical history below.";
+    } else {
+        message.classList.add("warning");
+
+        message.textContent =
+            "The reported starting BMI is below 27. Verify that this " +
+            "is the original BMI at GLP-1 initiation.";
+    }
+}
+
+function addReviewItem(type, text) {
+    const list = get("reviewList");
+
+    const item = document.createElement("li");
+    const icon = document.createElement("span");
+    const content = document.createElement("span");
+
+    icon.className = "status-icon " + type;
+
+    const icons = {
+        pass: "✓",
+        pending: "•",
+        caution: "!",
+        route: "→"
+    };
+
+    icon.textContent = icons[type] || "•";
+    icon.setAttribute("aria-hidden", "true");
+
+    content.textContent = text;
+
+    item.appendChild(icon);
+    item.appendChild(content);
+
+    list.appendChild(item);
+}
+
+function setResult(type, title, description) {
+    get("resultHeader").className = "result-header " + type;
+    get("resultTitle").textContent = title;
+    get("resultDescription").textContent = description;
+}
+
+function updateProgress(values) {
+    const fields = [
+        Boolean(values.coverage),
+        Boolean(values.medication),
+        Boolean(values.indication),
+        Boolean(values.diabetes),
+        Boolean(values.osa),
+        Boolean(values.mash),
+        values.age !== null,
+        values.bmi !== null,
+        Boolean(values.lifestyle)
+    ];
+
+    if (
+        values.bmi !== null &&
+        values.bmi >= 27 &&
+        values.bmi < 35
+    ) {
+        if (values.bmi >= 30) {
+            fields.push(
+                values.qualifying27 === "yes" ||
+                values.qualifying30 === "yes" ||
+                (
+                    Boolean(values.qualifying27) &&
+                    Boolean(values.qualifying30)
+                )
+            );
+        } else {
+            fields.push(Boolean(values.qualifying27));
+        }
+    }
+
+    const total = fields.length;
+    const completed = fields.filter(Boolean).length;
+
+    const percent = Math.round((completed / total) * 100);
+
+    get("progressText").textContent = percent + "%";
+    get("progressFill").style.width = percent + "%";
+
+    get("progressTrack").setAttribute(
+        "aria-valuenow",
+        String(percent)
+    );
+}
+
+function evaluateScreening() {
+    const bmi = getNumericValue("bmi");
+    const age = getNumericValue("age");
+
+    updateBMIPanels(bmi);
+
+    const values = {
+        coverage: get("coverage").value,
+        medication: get("medication").value,
+        indication: get("indication").value,
+        diabetes: getRadio("diabetes"),
+        osa: getRadio("osa"),
+        mash: getRadio("mash"),
+        lifestyle: getRadio("lifestyle"),
+        qualifying27: getRadio("qualifying27"),
+        qualifying30: getRadio("qualifying30"),
+        age: age,
+        bmi: bmi
+    };
+
+    updateMedicationHint(values.medication);
+    updateProgress(values);
+    updateProgramNotice();
+
+    const confirmed = [];
+    const missing = [];
+    const unmet = [];
+    const partD = [];
+    const coverageIssues = [];
+    const uncertain = [];
+
+    const today = getCurrentDateCode();
+
+    /*
+        1. Medicare enrollment
+    */
+
+    if (eligiblePlans.includes(values.coverage)) {
+        confirmed.push(
+            "A potentially eligible Part D plan type is reported."
+        );
+    } else if (values.coverage === "ab") {
+        coverageIssues.push(
+            "Medicare Part A and/or B alone does not meet " +
+            "the Part D enrollment requirement."
+        );
+    } else if (values.coverage === "excluded") {
+        coverageIssues.push(
+            "The reported plan is excluded without an applicable " +
+            "standalone Part D plan."
+        );
+    } else if (values.coverage === "unknown") {
+        uncertain.push(
+            "Ask pharmacy to verify Part D enrollment and plan type."
+        );
+    } else {
+        missing.push("Select current Medicare coverage.");
+    }
+
+    /*
+        2. Product and formulation
+    */
+
+    if (eligibleMedications.includes(values.medication)) {
+        confirmed.push(
+            "The selected product is on the referenced Bridge list."
+        );
+    } else if (values.medication === "zepbound-single") {
+        unmet.push(
+            "Single-dose Zepbound pens and vials are outside the " +
+            "Bridge product list. Review the KwikPen formulation."
+        );
+    } else if (values.medication === "other") {
+        unmet.push(
+            "The requested medication is outside the referenced " +
+            "Bridge product list."
+        );
+    } else if (values.medication === "unknown") {
+        uncertain.push(
+            "Confirm the medication and formulation with pharmacy."
+        );
+    } else {
+        missing.push("Select the requested medication.");
+    }
+
+    /*
+        3. Prescribing indication
+    */
+
+    if (values.indication === "weight") {
+        confirmed.push(
+            "Weight management is the sole reported indication."
+        );
+    } else if (values.indication === "mace") {
+        partD.push(
+            "Cardiovascular risk reduction requires Part D review, " +
+            "including when weight management is also intended."
+        );
+    } else if (partDIndications.includes(values.indication)) {
+        partD.push(
+            "The reported prescribing indication warrants Part D review."
+        );
+    } else if (values.indication === "unknown") {
+        uncertain.push(
+            "Clarify the intended prescribing indication."
+        );
+    } else {
+        missing.push("Select the prescribing indication.");
+    }
+
+    /*
+        4. Diagnoses associated with Part D pathways
+    */
+
+    const diagnosisChecks = [
+        {
+            value: values.diabetes,
+            name: "Type 2 diabetes"
+        },
+        {
+            value: values.osa,
+            name: "Moderate to severe obstructive sleep apnea"
+        },
+        {
+            value: values.mash,
+            name: "Noncirrhotic MASH with F2–F3 fibrosis"
+        }
+    ];
+
+    const positiveDiagnoses = diagnosisChecks.filter(
+        item => item.value === "yes"
+    );
+
+    const uncertainDiagnoses = diagnosisChecks.filter(
+        item => item.value === "unknown"
+    );
+
+    const unansweredDiagnoses = diagnosisChecks.filter(
+        item => item.value === ""
+    );
+
+    if (positiveDiagnoses.length > 0) {
+        positiveDiagnoses.forEach(item => {
+            partD.push(
+                item.name +
+                " is reported. Review applicable Part D coverage."
+            );
+        });
+    }
+
+    if (uncertainDiagnoses.length > 0) {
+        uncertain.push(
+            "Clarify whether the following diagnoses remain applicable: " +
+            uncertainDiagnoses.map(item => item.name).join(", ") + "."
+        );
+    }
+
+    if (unansweredDiagnoses.length > 0) {
+        missing.push(
+            "Complete the Part D clinical diagnosis screening."
+        );
+    }
+
+    if (
+        positiveDiagnoses.length === 0 &&
+        uncertainDiagnoses.length === 0 &&
+        unansweredDiagnoses.length === 0
+    ) {
+        confirmed.push(
+            "No listed Part D diagnostic exclusions are reported."
+        );
+    }
+
+    /*
+        5. Age at initiation
+    */
+
+    if (values.age === null) {
+        if (
+            get("age").value !== "" ||
+            get("age").validity.badInput
+        ) {
+            uncertain.push(
+                "Enter a valid age in completed years."
+            );
+        } else {
+            missing.push(
+                "Confirm age at GLP-1 initiation."
+            );
+        }
+    } else if (values.age < 18) {
+        unmet.push(
+            "The reported age at initiation is below 18."
+        );
+    } else {
+        confirmed.push(
+            "Age requirement of at least 18 years is satisfied."
+        );
+    }
+
+    /*
+        6. BMI and qualifying clinical conditions
+
+        BMI >=35:
+        No additional qualifying diagnosis required.
+
+        BMI >=30 and <35:
+        Either the BMI >=27 pathway or BMI >=30 pathway
+        may satisfy the clinical condition requirement.
+
+        BMI >=27 and <30:
+        BMI >=27 pathway required.
+
+        BMI <27:
+        Does not satisfy the referenced initiation BMI threshold.
+    */
+
+    if (values.bmi === null) {
+        if (
+            get("bmi").value !== "" ||
+            get("bmi").validity.badInput
+        ) {
+            uncertain.push(
+                "Enter a valid BMI at treatment initiation."
+            );
+        } else {
+            missing.push(
+                "Confirm BMI at GLP-1 initiation."
+            );
+        }
+    } else if (values.bmi >= 35) {
+        confirmed.push(
+            "The BMI ≥35 clinical pathway is satisfied."
+        );
+    } else if (values.bmi >= 30) {
+        if (
+            values.qualifying27 === "yes" ||
+            values.qualifying30 === "yes"
+        ) {
+            if (
+                values.qualifying27 === "yes" &&
+                values.qualifying30 === "yes"
+            ) {
+                confirmed.push(
+                    "Qualifying diagnoses are reported under both " +
+                    "the BMI ≥27 and BMI ≥30 pathways."
+                );
+            } else if (values.qualifying27 === "yes") {
+                confirmed.push(
+                    "The BMI ≥27 pathway is satisfied by the " +
+                    "reported clinical history."
+                );
+            } else {
+                confirmed.push(
+                    "The BMI ≥30 pathway is satisfied by the " +
+                    "reported qualifying diagnosis."
+                );
+            }
+        } else if (
+            values.qualifying27 === "no" &&
+            values.qualifying30 === "no"
+        ) {
+            unmet.push(
+                "No qualifying comorbidity is reported under either " +
+                "applicable BMI pathway."
+            );
+        } else if (
+            values.qualifying27 === "unknown" ||
+            values.qualifying30 === "unknown"
+        ) {
+            uncertain.push(
+                "Verify qualifying diagnoses at treatment initiation."
+            );
+        } else {
+            missing.push(
+                "Review both qualifying clinical history groups."
+            );
+        }
+    } else if (values.bmi >= 27) {
+        if (values.qualifying27 === "yes") {
+            confirmed.push(
+                "The BMI ≥27 pathway is satisfied by the " +
+                "reported clinical history."
+            );
+        } else if (values.qualifying27 === "no") {
+            unmet.push(
+                "No qualifying diagnosis is reported for the " +
+                "BMI ≥27 pathway."
+            );
+        } else if (values.qualifying27 === "unknown") {
+            uncertain.push(
+                "Verify the qualifying history for the BMI ≥27 pathway."
+            );
+        } else {
+            missing.push(
+                "Complete the BMI ≥27 clinical history question."
+            );
+        }
+    } else {
+        unmet.push(
+            "The reported BMI at initiation is below 27. " +
+            "Verify the original treatment baseline."
+        );
+    }
+
+    /*
+        7. Ongoing lifestyle intervention
+    */
+
+    if (values.lifestyle === "yes") {
+        confirmed.push(
+            "Ongoing structured nutrition and physical activity are reported."
+        );
+    } else if (values.lifestyle === "no") {
+        unmet.push(
+            "The ongoing lifestyle intervention requirement " +
+            "is currently unmet."
+        );
+    } else if (values.lifestyle === "unknown") {
+        uncertain.push(
+            "Clarify ongoing structured nutrition and physical activity."
+        );
+    } else {
+        missing.push(
+            "Confirm ongoing lifestyle intervention."
+        );
+    }
+
+    /*
+        8. Program date and plan-year verification
+    */
+
+    if (today >= 20270101 && today <= PROGRAM_END) {
+        uncertain.push(
+            "Reconfirm current 2027 CMS criteria and plan participation."
+        );
+    }
+
+    /*
+        9. Display clinical review findings
+    */
+
+    get("reviewList").replaceChildren();
+
+    coverageIssues.forEach(text => {
+        addReviewItem("caution", text);
+    });
+
+    partD.forEach(text => {
+        addReviewItem("route", text);
+    });
+
+    unmet.forEach(text => {
+        addReviewItem("caution", text);
+    });
+
+    uncertain.forEach(text => {
+        addReviewItem("caution", text);
+    });
+
+    missing.forEach(text => {
+        addReviewItem("pending", text);
+    });
+
+    confirmed.forEach(text => {
+        addReviewItem("pass", text);
+    });
+
+    /*
+        10. Determine the suggested pharmacy pathway
+    */
+
+    if (today > PROGRAM_END) {
+        setResult(
+            "review",
+            "Check current CMS policy",
+            "The scheduled Bridge demonstration period has ended. " +
+            "Consult current CMS guidance and pharmacy before " +
+            "making a coverage decision."
+        );
+
+        return;
+    }
+
+    if (today < PROGRAM_START) {
+        setResult(
+            "review",
+            "Verify program availability",
+            "The scheduled Bridge launch date has not yet been reached. " +
+            "Confirm available coverage pathways with pharmacy."
+        );
+
+        return;
+    }
+
+    if (coverageIssues.length > 0) {
+        setResult(
+            "review",
+            "Verify prescription benefits",
+            "The reported coverage does not appear to meet Bridge " +
+            "enrollment requirements. Ask pharmacy to verify benefits " +
+            "and review alternative coverage options."
+        );
+
+        return;
+    }
+
+    if (partD.length > 0) {
+        setResult(
+            "partd",
+            "Request Part D review",
+            "The reported indication or diagnosis suggests a Part D " +
+            "coverage pathway. Ask pharmacy to verify enrollment, " +
+            "drug-specific coverage and prior authorization requirements."
+        );
+
+        return;
+    }
+
+    if (unmet.length > 0) {
+        setResult(
+            "review",
+            "Bridge criteria appear unmet",
+            "Review the findings below. If the patient may still qualify " +
+            "or the clinical history is incomplete, send a request to " +
+            "pharmacy for independent review."
+        );
+
+        return;
+    }
+
+    if (uncertain.length > 0) {
+        setResult(
+            "review",
+            "Pharmacy clarification advised",
+            "One or more details require verification. Consider sending " +
+            "a pharmacy request to clarify coverage and potential " +
+            "Bridge eligibility."
+        );
+
+        return;
+    }
+
+    if (missing.length > 0) {
+        setResult(
+            "incomplete",
+            "Complete the screening",
+            "Review the remaining items below. If historical information " +
+            "is unavailable, pharmacy can assist with further evaluation."
+        );
+
+        return;
+    }
+
+    setResult(
+        "positive",
+        "Send a Bridge request",
+        "The reported information is consistent with the referenced " +
+        "Medicare GLP-1 Bridge screening criteria. Request pharmacy " +
+        "verification and review of the prior authorization pathway."
+    );
+}
+
+function resetScreening(scrollToTop = true) {
+    form.reset();
+
+    form.querySelectorAll(
+        'input[type="radio"]'
+    ).forEach(input => {
+        input.checked = false;
+    });
+
+    form.querySelectorAll(
+        'input[type="number"]'
+    ).forEach(input => {
+        input.value = "";
+    });
+
+    form.querySelectorAll("select").forEach(select => {
+        select.selectedIndex = 0;
+    });
+
+    document.querySelectorAll("details").forEach(details => {
+        details.open = false;
+    });
+
+    evaluateScreening();
+
+    if (scrollToTop) {
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+
+        get("coverage").focus({
+            preventScroll: true
+        });
+    }
+}
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    evaluateScreening();
+});
+
+form.addEventListener("input", evaluateScreening);
+form.addEventListener("change", evaluateScreening);
+
+get("evaluateButton").addEventListener("click", () => {
+    evaluateScreening();
+
+    get("resultCard").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    get("resultCard").focus({
+        preventScroll: true
+    });
+});
+
+get("resetTop").addEventListener("click", () => {
+    resetScreening(true);
+});
+
+get("resetBottom").addEventListener("click", () => {
+    resetScreening(true);
+});
+
+/*
+    Clear form state when leaving the page or restoring it
+    from browser navigation history.
+*/
+
+window.addEventListener("pagehide", () => {
+    resetScreening(false);
+});
+
+window.addEventListener("pageshow", () => {
+    resetScreening(false);
+});
+
+updateProgramNotice();
+evaluateScreening();
+
+</script>
+
+</body>
+</html>
